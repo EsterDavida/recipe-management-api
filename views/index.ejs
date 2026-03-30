@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>ספר המתכונים שלי - דף הבית</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8f9fa; margin: 0; padding: 0; }
+        main { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+        .recipe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px; }
+        .recipe-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: transform 0.3s; position: relative; }
+        .recipe-card:hover { transform: translateY(-5px); }
+        .recipe-card img { width: 100%; height: 200px; object-fit: cover; }
+        .card-content { padding: 20px; }
+        .card-content h3 { margin: 0 0 10px; color: #2d3436; }
+        .card-content p { color: #636e72; font-size: 14px; line-height: 1.5; height: 42px; overflow: hidden; }
+        
+        .card-actions { padding: 15px 20px; border-top: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+        .btn-view { background: #ff6b6b; color: white; text-decoration: none; padding: 8px 16px; border-radius: 20px; font-size: 14px; font-weight: bold; }
+        
+        .admin-controls { display: flex; gap: 10px; }
+        .btn-edit { text-decoration: none; font-size: 18px; color: #0984e3; }
+        .btn-delete { background: none; border: none; cursor: pointer; font-size: 18px; color: #d63031; padding: 0; }
+        
+        .empty-state { text-align: center; padding: 50px; color: #b2bec3; }
+    </style>
+</head>
+<body>
+
+<%- include('partials/header') %>
+
+<main>
+    <div class="recipe-grid">
+        <% if (recipes && recipes.length > 0) { %>
+            <% recipes.forEach(recipe => { %>
+                <div class="recipe-card">
+                    <img src="<%= recipe.image || 'https://via.placeholder.com/300x200?text=No+Image' %>" alt="<%= recipe.title %>">
+                    
+                    <div class="card-content">
+                        <h3><%= recipe.title %></h3>
+                        <p><%= recipe.description %></p>
+                    </div>
+
+                    <div class="card-actions">
+                        <a href="/recipe/<%= recipe._id %>" class="btn-view">צפה במתכון</a>
+                        
+                        <% if (typeof user !== 'undefined' && user && user.role === 'admin') { %>
+                            <div class="admin-controls">
+                                <a href="/edit/<%= recipe._id %>" class="btn-edit" title="עריכה">✏️</a>
+                                <form action="/delete/<%= recipe._id %>" method="POST" style="display:inline;" onsubmit="return confirm('האם אתה בטוח שברצונך למחוק את המתכון?')">
+                                    <button type="submit" class="btn-delete" title="מחיקה">🗑️</button>
+                                </form>
+                            </div>
+                        <% } %>
+                    </div>
+                </div>
+            <% }) %>
+        <% } else { %>
+            <div class="empty-state">
+                <h2>עדיין אין מתכונים... 🍳</h2>
+                <p>הגיע הזמן להוסיף את המתכון הראשון שלך!</p>
+                <% if (typeof user !== 'undefined' && user) { %>
+                    <a href="/add" class="btn-view" style="display:inline-block; margin-top:20px;">הוסף מתכון עכשיו</a>
+                <% } %>
+            </div>
+        <% } %>
+    </div>
+</main>
+
+<%- include('partials/footer') %>
+
+</body>
+</html>

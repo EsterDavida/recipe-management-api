@@ -1,0 +1,113 @@
+/* הגדרות כלליות */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #fcfaf8;
+    margin: 0;
+    padding: 20px;
+    direction: rtl; /* עברית מימין לשמאל */
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 20px;
+}
+
+/* כפתור הוספה מעוצב */
+.add-btn-container {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.add-recipe-btn {
+    background-color: #ff6b6b;
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: bold;
+    transition: 0.3s;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.add-recipe-btn:hover {
+    background-color: #ee5253;
+    transform: scale(1.05);
+}
+
+/* הקסם: סידור המתכונים זה לצד זה */
+.recipe-grid {
+    display: grid;
+    /* יוצר עמודות ברוחב שווה שמתאימות את עצמן למסך */
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+    gap: 30px; /* רווח בין המתכונים */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* עיצוב כרטיס מתכון בודד */
+.recipe-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    overflow: hidden; /* שומר שהתמונה לא תצא מהפינות המעוגלות */
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.recipe-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+/* עיצוב התמונה - שתהיה שווה אצל כולם */
+.recipe-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover; /* חותך את התמונה שתתאים בדיוק בלי להימתח */
+}
+
+.card-body {
+    padding: 20px;
+    text-align: center;
+    flex-grow: 1;
+}
+
+.recipe-card h3 {
+    margin: 0 0 10px 0;
+    color: #2d3436;
+}
+
+.btn-details {
+    display: inline-block;
+    background-color: #48dbfb;
+    color: white;
+    padding: 8px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    margin-top: 15px;
+}
+/* עיצוב הכפתור "למתכון המלא" */
+.btn-view {
+    display: inline-block;
+    background: linear-gradient(135deg, #ff6b6b, #ee5253); /* צבע אדום-כתום יפה */
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 25px; /* פינות מעוגלות מאוד */
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(238, 82, 83, 0.2);
+    border: none;
+}
+
+/* אפקט כשעוברים על הכפתור עם העכבר */
+.btn-view:hover {
+    background: linear-gradient(135deg, #ee5253, #ff6b6b);
+    transform: scale(1.05); /* הגדלה קטנה */
+    box-shadow: 0 6px 12px rgba(238, 82, 83, 0.3);
+    color: white; /* מוודא שהטקסט נשאר לבן */
+}

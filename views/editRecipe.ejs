@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>עריכת מתכון: <%= recipe.title %></title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6; 
+            display: flex;
+            justify-content: center;
+            padding: 40px;
+        }
+        .form-container {
+            background: white;
+            padding: 30px; 
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; color: #555; }
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box; 
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            background-color: #ff6b6b; 
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h1>✏️ עריכת מתכון</h1>
+    <form action="/edit/<%= recipe._id %>?_method=PUT" method="POST">
+        <div class="form-group">
+            <label>שם המתכון:</label>
+            <input type="text" name="title" value="<%= recipe.title %>" required>
+        </div>
+
+        <div class="form-group">
+            <label>קישור לתמונה:</label>
+            <input type="url" name="image" value="<%= recipe.image %>">
+        </div>
+
+        <div class="form-group">
+            <label>תיאור קצר:</label>
+            <input type="text" name="description" value="<%= recipe.description %>">
+        </div>
+
+        <div class="form-group">
+            <label>מצרכים (מופרדים בפסיקים):</label>
+            <textarea name="ingredients"><%= recipe.ingredients.join(', ') %></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>הוראות הכנה:</label>
+            <textarea name="instructions"><%= recipe.instructions %></textarea>
+        </div>
+
+        <button type="submit">עדכן מתכון</button>
+    </form>
+    <a href="/" style="display:block; text-align:center; margin-top:15px; color:#666; text-decoration:none;">⬅️ ביטול וחזרה</a>
+</div>
+
+</body>
+</html>

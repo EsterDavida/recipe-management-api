@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>הרשמה למערכת</title>
+    <style>
+        body { 
+            font-family: sans-serif; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f2f5; 
+            margin: 0;
+        }
+
+        .auth-container { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 10px; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1); 
+            width: 350px; 
+        }
+
+        h2 { 
+            text-align: center; 
+            color: #1c1e21; 
+            margin-bottom: 20px;
+        }
+
+        input { 
+            width: 100%; 
+            padding: 10px; 
+            margin: 10px 0; 
+            border: 1px solid #ddd; 
+            border-radius: 5px; 
+            box-sizing: border-box; 
+        }
+
+        button { 
+            width: 100%; 
+            padding: 12px; 
+            background-color: #007bff; 
+            color: white; 
+            border: none; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            font-size: 16px; 
+        }
+
+        button:hover { 
+            background-color: #0056b3; 
+        }
+
+        .login-link { 
+            display: block; 
+            text-align: center; 
+            margin-top: 15px; 
+            color: #007bff; 
+            text-decoration: none; 
+        }
+
+        /* עיצוב להודעת שגיאה */
+        .error-msg {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 14px;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <h2>יצירת חשבון</h2>
+
+        <% if (locals.error) { %>
+            <div class="error-msg">
+                <%= error %>
+            </div>
+        <% } %>
+
+        <form action="/register" method="POST">
+            <input type="text" name="username" placeholder="שם משתמש" required>
+            <input type="email" name="email" placeholder="אימייל" required>
+            <input type="password" name="password" placeholder="סיסמה (לפחות 6 תווים)" required minlength="6">
+            <button type="submit">הירשם</button>
+        </form>
+
+        <a href="/login" class="login-link">כבר יש לך חשבון? התחבר כאן</a>
+    </div>
+</body>
+</html>

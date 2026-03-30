@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title><%= recipe.title %></title>
+    <style>
+        /* עיצוב כללי של הדף */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fdfaf7;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        /* שורת דיבאג - תמחקי אותה אחרי שזה עובד */
+        .debug-bar {
+            background: #333;
+            color: #00ff00;
+            padding: 5px;
+            font-size: 11px;
+            text-align: center;
+            font-family: monospace;
+        }
+
+        /* גוף המתכון */
+        main {
+            max-width: 800px;
+            margin: 20px auto 40px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* תמונה */
+        .recipe-img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .back-nav { margin-bottom: 20px; }
+        .back-nav a {
+            text-decoration: none;
+            color: #ff6b6b;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        h3 {
+            color: #ff6b6b;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+            margin-top: 30px;
+            display: flex;
+            align-items: center;
+        }
+
+        ul { list-style: none; padding: 0; }
+        ul li {
+            background: #fff9f9;
+            margin-bottom: 8px;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border-right: 4px solid #ff6b6b;
+        }
+
+        .instructions {
+            white-space: pre-wrap;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            background: #fdfdfd;
+            padding: 20px;
+            border: 1px solid #eee;
+            border-radius: 10px;
+        }
+
+        .admin-box {
+            margin-top: 30px;
+            padding: 20px;
+            background: #fff5f5;
+            border: 2px dashed #ff6b6b;
+            border-radius: 12px;
+        }
+
+        footer {
+            text-align: center;
+            color: #999;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <script>
+        function deleteRecipe(id) {
+            if (confirm('בטוח שברצונך למחוק לצמיתות?')) {
+                fetch(`/delete/${id}`, { method: 'DELETE' })
+                    .then(() => window.location.href = '/');
+            }
+        }
+    </script>
+
+    <div class="debug-bar">
+        סטטוס חיבור: <%= (typeof user !== 'undefined' && user) ? 'מחובר כ-' + user.username + ' (Role: ' + user.role + ')' : 'אורח / לא מחובר' %>
+    </div>
+
+    <main>
+        <div class="back-nav">
+            <a href="/">🏠 חזרה לתפריט הראשי</a>
+        </div>
+
+        <img src="<%= recipe.image %>" alt="<%= recipe.title %>" class="recipe-img">
+        
+        <h2 style="color: #2d3436; margin-top: 0;"><%= recipe.title %></h2>
+        <p style="color: #666;"><%= recipe.description %></p>
+
+        <h3>מצרכים:</h3>
+        <ul>
+            <% recipe.ingredients.forEach(item => { %>
+                <li><%= item %></li>
+            <% }) %>
+        </ul>
+
+        <h3>אופן ההכנה:</h3>
+        <div class="instructions"><%= recipe.instructions %></div>
+        
+        <% if (locals.user && user.role === 'admin') { %>
+            <div class="admin-box">
+                <p style="margin-top:0; font-weight:bold; color:#d63031;">אפשרויות מנהל:</p>
+                <div style="display: flex; gap: 10px;">
+                    <a href="/edit/<%= recipe._id %>" style="padding:10px 25px; background:#ff6b6b; color:white; border-radius:25px; text-decoration:none; font-weight:bold;">✏️ ערוך מתכון</a>
+                    
+                    <button onclick="deleteRecipe('<%= recipe._id %>')" style="padding:10px 25px; background:#2d3436; color:white; border:none; border-radius:25px; font-weight:bold; cursor:pointer;">🗑️ מחק מתכון</button>
+                </div>
+            </div>
+        <% } %>
+
+        <footer>
+            <hr style="border: 0; border-top: 1px solid #eee; margin-bottom: 20px;">
+            <small>נוסף בתאריך: <%= recipe.createdAt ? recipe.createdAt.toLocaleDateString('he-IL') : 'לא ידוע' %></small>
+        </footer>
+    </main>
+
+</body>
+</html>
